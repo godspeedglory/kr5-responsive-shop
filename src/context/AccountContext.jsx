@@ -55,14 +55,35 @@ export function AccountProvider({ children }) {
         setProfile(null);
     }
 
-    function createOrder(items, total, customer) {
+    function createOrder(
+        items,
+        total,
+        customer,
+        pricing = {}
+    ) {
         const order = {
             id: crypto.randomUUID(),
-            number: Date.now().toString().slice(-8),
+
+            number: Date.now()
+                .toString()
+                .slice(-8),
+
             date: new Date().toISOString(),
+
             status: 'Оформлен',
-            customerEmail: customer.email.trim().toLowerCase(),
+
+            customerEmail: customer.email
+                .trim()
+                .toLowerCase(),
+
+            subtotal: pricing.subtotal ?? total,
+
+            discount: pricing.discount ?? 0,
+
+            promoCode: pricing.promoCode ?? '',
+
             total,
+
             items: items.map(item => ({
                 id: item.id,
                 name: item.name,

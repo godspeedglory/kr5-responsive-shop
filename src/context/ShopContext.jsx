@@ -8,18 +8,23 @@ import {
 
 import { PRODUCTS } from '../data/products.js';
 
+import {
+    validatePromoCode
+} from '../data/promoCodes.js';
+
 const ShopContext = createContext(null);
 
 const FAVORITES_KEY = 'mini-shop-favorites';
 const CART_KEY = 'mini-shop-cart';
+const PROMO_KEY = 'mini-shop-promo';
 
-function readStorage(key) {
+function readStorage(key, fallback = []) {
     try {
-        const value = JSON.parse(localStorage.getItem(key));
-
-        return Array.isArray(value) ? value : [];
+        return JSON.parse(
+            localStorage.getItem(key)
+        ) ?? fallback;
     } catch {
-        return [];
+        return fallback;
     }
 }
 
@@ -30,6 +35,10 @@ export function ShopProvider({ children }) {
 
     const [cart, setCart] = useState(
         () => readStorage(CART_KEY)
+    );
+
+    const [promoCode, setPromoCode] = useState(
+        () => readStorage(PROMO_KEY, '')
     );
 
     const [toast, setToast] = useState('');
@@ -51,6 +60,13 @@ export function ShopProvider({ children }) {
             JSON.stringify(cart)
         );
     }, [cart]);
+
+    useEffect(() => {
+        localStorage.setItem(
+            PROMO_KEY,
+            JSON.stringify(promoCode)
+        );
+    }, [promoCode]);
 
     useEffect(() => {
         return () => clearTimeout(toastTimer.current);
@@ -149,6 +165,7 @@ export function ShopProvider({ children }) {
 
     function clearCart() {
         setCart([]);
+        setPromoCode('');
     }
 
     const cartItems = cart
@@ -178,6 +195,51 @@ export function ShopProvider({ children }) {
             sum + item.price * item.quantity,
         0
     );
+
+    /* Промокоды */
+
+    const promoResult = promoCode
+        ? validatePromoCode(promoCode, cartTotal)
+        : null;
+
+    const discount = promoResult?.valid
+        ? promoResult.discount
+        : 0;
+
+    const finalTotal = Math.max(
+        0,
+        cartTotal - discount
+    );
+
+    useEffect(() => {
+        if (cartCount === 0 && promoCode) {
+            setPromoCode('');
+        }
+    }, [cartCount, promoCode]);
+
+    function applyPromoCode(code) {
+        const result = validatePromoCode(
+            code,
+            cartTotal
+        );
+
+        if (!result.valid) {
+            return result;
+        }
+
+        setPromoCode(result.code);
+
+        showToast(
+            `Промокод применён! Скидка ${result.percent}%`
+        );
+
+        return result;
+    }
+
+    function removePromoCode() {
+        setPromoCode('');
+        showToast('Промокод удалён');
+    }
 
     /* Модальные окна */
 
@@ -211,6 +273,13 @@ export function ShopProvider({ children }) {
                 changeQuantity,
                 removeFromCart,
                 clearCart,
+
+                promoCode,
+                promoResult,
+                discount,
+                finalTotal,
+                applyPromoCode,
+                removePromoCode,
 
                 toast,
                 showToast,

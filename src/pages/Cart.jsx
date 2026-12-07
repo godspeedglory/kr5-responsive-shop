@@ -5,6 +5,8 @@ import { useShop } from '../context/ShopContext.jsx';
 import { useAccount } from '../context/AccountContext.jsx';
 import { formatPrice } from '../data/products.js';
 
+import PromoCode from '../components/PromoCode.jsx';
+
 export default function Cart() {
     const {
         cartItems,
@@ -13,7 +15,12 @@ export default function Cart() {
         changeQuantity,
         removeFromCart,
         clearCart,
-        showToast
+        showToast,
+
+        promoCode,
+        promoResult,
+        discount,
+        finalTotal
     } = useShop();
 
     const {
@@ -39,11 +46,18 @@ export default function Cart() {
 
         const order = createOrder(
             cartItems,
-            cartTotal,
+            finalTotal,
             {
                 name,
                 email: data.get('email'),
                 phone: data.get('phone')
+            },
+            {
+                subtotal: cartTotal,
+                discount,
+                promoCode: promoResult?.valid
+                    ? promoCode
+                    : ''
             }
         );
 
@@ -237,15 +251,50 @@ export default function Cart() {
 
                         </div>
 
-                        <div className="cart-summary__total">
+                        <PromoCode />
+
+                        {discount > 0 && (
+                            <div className="cart-summary__row cart-discount">
+
+                                <span>
+                                    Скидка {promoResult.percent}%
+                                </span>
+
+                                <strong>
+                                    −{formatPrice(discount)}
+                                </strong>
+
+                            </div>
+                        )}
+
+                        <div
+                            className="cart-summary__total"
+                            aria-live="polite"
+                        >
 
                             <span>К оплате</span>
 
-                            <strong>
-                                {formatPrice(cartTotal)}
-                            </strong>
+                            <div className="cart-total-prices">
+
+                                {discount > 0 && (
+                                    <del>
+                                        {formatPrice(cartTotal)}
+                                    </del>
+                                )}
+
+                                <strong>
+                                    {formatPrice(finalTotal)}
+                                </strong>
+
+                            </div>
 
                         </div>
+
+                        {discount > 0 && (
+                            <div className="cart-saving">
+                                🎉 Вы экономите {formatPrice(discount)}!
+                            </div>
+                        )}
 
                         <button
                             className="btn cart-checkout-btn"
@@ -275,11 +324,14 @@ export default function Cart() {
 
                                 {!profile && (
                                     <p className="muted">
+
                                         <Link to="/account">
                                             Войдите в личный кабинет
                                         </Link>
+
                                         {' '}для автоматического
                                         заполнения данных.
+
                                     </p>
                                 )}
 

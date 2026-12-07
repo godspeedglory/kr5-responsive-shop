@@ -394,6 +394,40 @@ export default function Account() {
                                         </div>
                                     ))}
 
+                                    {order.discount > 0 && (
+                                        <div className="account-order__discount">
+
+                                            <div className="account-order__price-row">
+
+                                                <span>
+                                                    Стоимость товаров
+                                                </span>
+
+                                                <strong>
+                                                    {formatPrice(
+                                                        order.subtotal
+                                                    )}
+                                                </strong>
+
+                                            </div>
+
+                                            <div className="account-order__price-row">
+
+                                                <span>
+                                                    Промокод {order.promoCode}
+                                                </span>
+
+                                                <strong>
+                                                    −{formatPrice(
+                                                        order.discount
+                                                    )}
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+                                    )}
+
                                     <div className="account-order__total">
 
                                         <span>Итого</span>
