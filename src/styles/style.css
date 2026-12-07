@@ -3230,3 +3230,526 @@ a.account-stat:hover {
         height: 55px;
     }
 }
+/* ========================================
+   ГЕНЕРАТОР ПОДАРКОВ
+======================================== */
+
+/* Кнопка в шапке */
+
+.nav .nav-gift {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff1b7;
+    color: #24384b;
+}
+
+.nav .nav-gift:hover,
+.nav .nav-gift.active {
+    background: #ffe37a;
+}
+
+/* Приветственный баннер */
+
+.gift-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+    align-items: center;
+    gap: 30px;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 28px;
+    background: linear-gradient(
+        120deg,
+        #fff1b7,
+        #e4f4ff
+    );
+}
+
+.gift-banner h1 {
+    margin: 10px 0 15px;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+}
+
+.gift-banner p {
+    max-width: 550px;
+    margin-bottom: 20px;
+}
+
+.gift-banner img {
+    display: block;
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+}
+
+.gift-banner__tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .75);
+    color: #24384b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Основное расположение */
+
+.gift-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    align-items: start;
+    gap: 25px;
+}
+
+.gift-panel {
+    min-width: 0;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e1e9ef;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.gift-form {
+    display: grid;
+    gap: 28px;
+}
+
+/* Шаги генератора */
+
+.gift-step {
+    min-width: 0;
+}
+
+.gift-step__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.gift-step__heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.gift-step__number {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffe37a;
+    color: #24384b;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+/* Выбор получателя */
+
+.gift-recipients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gift-recipient {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    padding: 17px;
+    border: 2px solid #e1e9ef;
+    border-radius: 16px;
+    background: #fffdf6;
+    color: #24384b;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.gift-recipient:hover {
+    border-color: #3479a8;
+    background: #f0f8ff;
+}
+
+.gift-recipient.is-selected {
+    border-color: #3479a8;
+    background: #e4f4ff;
+}
+
+.gift-recipient__icon {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.gift-recipient strong {
+    font-size: 16px;
+}
+
+.gift-recipient small {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #526779;
+}
+
+/* Ползунок бюджета */
+
+.gift-budget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.gift-budget label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.gift-budget strong {
+    white-space: nowrap;
+    color: #3479a8;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.gift-range {
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    accent-color: #3479a8;
+    cursor: pointer;
+}
+
+.gift-range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #526779;
+}
+
+/* Категории */
+
+.gift-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.gift-category {
+    padding: 10px 14px;
+    border: 1px solid #dce5eb;
+    border-radius: 30px;
+    background: white;
+    color: #24384b;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gift-category:hover {
+    background: #fff7d6;
+}
+
+.gift-category.is-selected {
+    border-color: #d4ad30;
+    background: #ffe37a;
+}
+
+.gift-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gift-form__actions > .btn:first-child {
+    flex: 1;
+}
+
+.gift-match-count {
+    margin: -15px 0 0;
+    font-size: 13px;
+}
+
+/* Результат генератора */
+
+.gift-result {
+    position: sticky;
+    top: 105px;
+}
+
+.gift-result > h2 {
+    margin: 10px 0 20px;
+    font-size: 25px;
+}
+
+.gift-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    padding: 25px;
+    border: 2px dashed #dce5eb;
+    border-radius: 18px;
+    background: #fffdf6;
+    text-align: center;
+}
+
+.gift-placeholder__icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 75px;
+    line-height: 1.2;
+}
+
+.gift-placeholder h3 {
+    margin: 10px 0;
+}
+
+.gift-placeholder p {
+    max-width: 280px;
+}
+
+.gift-result__content {
+    display: grid;
+    gap: 16px;
+    animation: gift-appear .35s ease;
+}
+
+.gift-success {
+    padding: 13px;
+    border-radius: 12px;
+    background: #fff1b7;
+    color: #24384b;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.gift-result .product-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.gift-saving {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #e4f4ff;
+    color: #24384b;
+    font-size: 14px;
+}
+
+.gift-saving strong {
+    white-space: nowrap;
+    font-size: 19px;
+    color: #3479a8;
+}
+
+.gift-result__content > .text-link {
+    text-align: center;
+}
+
+/* Анимация появления подарка */
+
+@keyframes gift-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Доступность */
+
+.gift-recipient:focus-visible,
+.gift-category:focus-visible,
+.gift-range:focus-visible {
+    outline: 2px solid #3479a8;
+    outline-offset: 3px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 950px) {
+    .gift-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gift-result {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .gift-banner {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .gift-banner img {
+        max-height: 170px;
+    }
+
+    .gift-panel {
+        padding: 18px;
+    }
+
+    .gift-recipient {
+        padding: 12px;
+    }
+
+    .gift-recipient small {
+        font-size: 11px;
+    }
+
+    .gift-step__heading h2 {
+        font-size: 17px;
+    }
+
+    .gift-form__actions {
+        flex-direction: column;
+    }
+
+    .gift-form__actions .btn {
+        width: 100%;
+    }
+
+    .gift-placeholder {
+        min-height: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gift-result__content {
+        animation: none;
+    }
+
+    .gift-recipient {
+        transition: none;
+    }
+}
+/* ========================================
+   ХЛЕБНЫЕ КРОШКИ
+======================================== */
+
+.breadcrumbs {
+    padding-top: 20px;
+    padding-bottom: 12px;
+}
+
+.breadcrumbs__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #3479a8;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.breadcrumbs__link:hover {
+    color: #24384b;
+    text-decoration: underline;
+}
+
+.breadcrumbs__link svg {
+    flex-shrink: 0;
+}
+
+.breadcrumbs__separator {
+    color: #718394;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.breadcrumbs__current {
+    color: #24384b;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.breadcrumbs__link:focus-visible {
+    outline: 2px solid #3479a8;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Убираем лишний отступ после крошек */
+
+.breadcrumbs + .page-top {
+    padding-top: 12px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 600px) {
+    .breadcrumbs {
+        padding-top: 14px;
+        padding-bottom: 10px;
+    }
+
+    .breadcrumbs__list,
+    .breadcrumbs__item {
+        gap: 7px;
+    }
+
+    .breadcrumbs__item {
+        font-size: 12px;
+    }
+
+    .breadcrumbs + .page-top {
+        padding-top: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .breadcrumbs__link {
+        transition: none;
+    }
+}

@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import Modal from './components/Modal.jsx';
 import Toast from './components/Toast.jsx';
+import Breadcrumbs from './components/Breadcrumbs.jsx';
 
 import Home from './pages/Home.jsx';
 import Catalog from './pages/Catalog.jsx';
@@ -15,6 +16,7 @@ import About from './pages/About.jsx';
 import Feedback from './pages/Feedback.jsx';
 import Cart from './pages/Cart.jsx';
 import Account from './pages/Account.jsx';
+import GiftGenerator from './pages/GiftGenerator.jsx';
 
 function NotFound() {
     return (
@@ -46,6 +48,8 @@ export default function App() {
             <Header />
 
             <main id="main-content" tabIndex={-1}>
+
+                <Breadcrumbs />
 
                 <Routes>
 
@@ -84,6 +88,11 @@ export default function App() {
                     <Route
                         path="/account"
                         element={<Account />}
+                    />
+
+                    <Route
+                        path="/gifts"
+                        element={<GiftGenerator />}
                     />
 
                     <Route
