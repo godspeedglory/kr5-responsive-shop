@@ -1,17 +1,8 @@
-# Системные файлы
-.DS_Store
-Thumbs.db
-
-# Настройки редактора
-.vscode/
-
-# Логи
-*.log
-
-# Временные файлы
-*.tmp
-*.temp
-
-# Переменные окружения
+node_modules/
+dist/
+.vite/
 .env
-.env.*
+.env.local
+*.local
+*.log
+.DS_Store
