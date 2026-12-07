@@ -1,0 +1,694 @@
+
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Магазин товаров с миньонами"
+    >
+
+    <title>Главная — mini shop</title>
+
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <script defer src="js/main.js?v=14"></script>
+</head>
+
+<body id="top">
+
+    <a class="skip-link" href="#main-content">
+        Перейти к основному содержимому
+    </a>
+    <header class="header">
+        <div class="container header__inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand__mark">m.</span>
+                mini<span>shop</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                ☰ <span>Меню</span>
+            </button>
+
+            <nav
+                id="main-nav"
+                class="nav"
+                aria-label="Основная навигация"
+            >
+                <a href="index.html" class="active">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ========================================
+         ОСНОВНОЕ СОДЕРЖИМОЕ
+    ======================================== -->
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- ========================================
+             ГЛАВНЫЙ ЭКРАН
+        ======================================== -->
+
+        <section class="hero">
+
+            <div class="container hero__grid">
+
+                <div class="hero__content">
+
+                    <span class="eyebrow">
+                        ВСЁ ДЛЯ ФАНАТОВ МИНЬОНОВ
+                    </span>
+
+                    <h1>
+                        Немного жёлтого.
+                        <em>Много радости.</em>
+                    </h1>
+
+                    <p>
+                        Забавные подарки, уютные мелочи и любимые
+                        миньоны — в одном месте. Выбирайте товары,
+                        которые дарят улыбки каждый день!
+                    </p>
+
+                    <div class="hero__actions">
+
+                        <a class="btn" href="catalog.html">
+                            Смотреть каталог →
+                        </a>
+
+                        <a
+                            class="btn btn--outline"
+                            href="#popular"
+                        >
+                            Популярное
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Изображение миньона -->
+                <div class="hero__art">
+
+                    <img
+                        class="hero__photo"
+                        src="images/minions-hero.png"
+                        alt="Миньон"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             ПОПУЛЯРНЫЕ ТОВАРЫ
+        ======================================== -->
+
+        <section class="container section" id="popular">
+
+            <div class="section-head">
+
+                <div>
+                    <span class="eyebrow">НАШИ ХИТЫ</span>
+                    <h2>Популярные товары</h2>
+                </div>
+
+                <a class="text-link" href="catalog.html">
+                    Весь каталог →
+                </a>
+
+            </div>
+
+            <div class="product-grid">
+
+                <!-- ========================================
+                     ТОВАР 1 — ТАПОЧКИ
+                ======================================== -->
+
+                <article
+                    class="product-card"
+                    data-id="slippers"
+                    data-category="Аксессуары"
+                    data-name="Тапочки-миньоны"
+                    data-price="1500"
+                >
+
+                    <div class="product-card__visual">
+
+                        <img
+                            src="https://magicmag.net/image/cache/catalog/items/2976/tapochki-minon-7-1398x1398.jpg"
+                            alt="Тапочки-миньоны"
+                            loading="lazy"
+                        >
+
+                        <span class="image-fallback" hidden>
+                            🍌
+                        </span>
+
+                        <button
+                            type="button"
+                            class="favorite-btn"
+                            data-favorite="slippers"
+                            aria-label="Добавить в избранное"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <div class="product-card__body">
+
+                        <span class="eyebrow">
+                            Аксессуары
+                        </span>
+
+                        <h3>Тапочки-миньоны</h3>
+
+                        <p>
+                            Мягкие домашние тапочки
+                            для уютных вечеров.
+                        </p>
+
+                        <div class="product-card__bottom">
+
+                            <strong>1500 ₽</strong>
+
+                            <button
+                                class="btn btn--small btn--outline"
+                                type="button"
+                                data-details="slippers"
+                            >
+                                Подробнее
+                            </button>
+
+                            <button
+                                class="btn btn--small"
+                                type="button"
+                                data-order="slippers"
+                            >
+                                Заказать
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ========================================
+                     ТОВАР 2 — КРУЖКА
+                ======================================== -->
+
+                <article
+                    class="product-card"
+                    data-id="mug"
+                    data-category="Посуда"
+                    data-name="Кружка с миньоном"
+                    data-price="700"
+                >
+
+                    <div class="product-card__visual">
+
+                        <img
+                            src="https://avatars.mds.yandex.net/i?id=903f95cbf3c972680121337d0cf85c90_l-5229226-images-thumbs&amp;n=13"
+                            alt="Кружка с миньоном"
+                            loading="lazy"
+                        >
+
+                        <span class="image-fallback" hidden>
+                            🍌
+                        </span>
+
+                        <button
+                            type="button"
+                            class="favorite-btn"
+                            data-favorite="mug"
+                            aria-label="Добавить в избранное"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <div class="product-card__body">
+
+                        <span class="eyebrow">
+                            Посуда
+                        </span>
+
+                        <h3>Кружка с миньоном</h3>
+
+                        <p>
+                            Яркая кружка для любимых напитков.
+                        </p>
+
+                        <div class="product-card__bottom">
+
+                            <strong>700 ₽</strong>
+
+                            <button
+                                class="btn btn--small btn--outline"
+                                type="button"
+                                data-details="mug"
+                            >
+                                Подробнее
+                            </button>
+
+                            <button
+                                class="btn btn--small"
+                                type="button"
+                                data-order="mug"
+                            >
+                                Заказать
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ========================================
+                     ТОВАР 3 — ПЛЮШЕВЫЙ МИНЬОН
+                ======================================== -->
+
+                <article
+                    class="product-card"
+                    data-id="toy"
+                    data-category="Игрушки"
+                    data-name="Плюшевый миньон"
+                    data-price="1000"
+                >
+
+                    <div class="product-card__visual">
+
+                        <img
+                            src="https://basket-10.wbbasket.ru/vol1439/part143958/143958250/images/big/1.webp"
+                            alt="Плюшевый миньон"
+                            loading="lazy"
+                        >
+
+                        <span class="image-fallback" hidden>
+                            🍌
+                        </span>
+
+                        <button
+                            type="button"
+                            class="favorite-btn"
+                            data-favorite="toy"
+                            aria-label="Добавить в избранное"
+                        >
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <div class="product-card__body">
+
+                        <span class="eyebrow">
+                            Игрушки
+                        </span>
+
+                        <h3>Плюшевый миньон</h3>
+
+                        <p>
+                            Мягкая игрушка для коллекции и подарка.
+                        </p>
+
+                        <div class="product-card__bottom">
+
+                            <strong>1000 ₽</strong>
+
+                            <button
+                                class="btn btn--small btn--outline"
+                                type="button"
+                                data-details="toy"
+                            >
+                                Подробнее
+                            </button>
+
+                            <button
+                                class="btn btn--small"
+                                type="button"
+                                data-order="toy"
+                            >
+                                Заказать
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             РЕКЛАМНЫЙ БЛОК
+        ======================================== -->
+
+        <section class="container section">
+
+            <div class="promo">
+
+                <div>
+
+                    <span class="eyebrow">
+                        НАШ МАГАЗИН
+                    </span>
+
+                    <h2>Подарки с характером</h2>
+
+                    <p>
+                        Выбирайте то, что поднимет настроение
+                        даже в самый обычный день.
+                    </p>
+
+                    <a class="btn" href="catalog.html">
+                        Выбрать подарок
+                    </a>
+
+                </div>
+
+                <img
+                    src="images/minions-hero.png"
+                    alt="Миньон"
+                    class="minion-image"
+                >
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             ОТЗЫВЫ ПОКУПАТЕЛЕЙ
+        ======================================== -->
+
+        <section class="section home-reviews">
+
+            <div class="container">
+
+                <div class="home-reviews__heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ВАШИ ВПЕЧАТЛЕНИЯ
+                        </span>
+
+                        <h2>Что говорят покупатели</h2>
+
+                        <p class="muted">
+                            Немного приятных слов от тех,
+                            кто уже выбрал товары с миньонами.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="reviews.html"
+                        class="btn btn--outline"
+                    >
+                        Все отзывы →
+                    </a>
+
+                </div>
+
+                <!-- Три постоянных демонстрационных отзыва -->
+                <div
+                    class="home-reviews__grid"
+                    id="home-reviews-list"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================
+         ФУТЕР — БЕЗ ИЗМЕНЕНИЙ
+    ======================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer__grid">
+
+            <div>
+
+                <a class="brand" href="index.html">
+                    <span class="brand__mark">m.</span>
+                    mini<span>shop</span>
+                </a>
+
+                <p class="footer__tagline">
+                    Маленькие миньоны — большое счастье.
+                </p>
+
+            </div>
+
+            <nav
+                class="footer__links"
+                aria-label="Навигация в подвале"
+            >
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+            <div class="footer__contacts">
+
+                <h3>Контакты</h3>
+
+                <a href="about.html#contacts">
+                    ✉ &nbsp; Электронная почта
+                </a>
+
+                <a href="about.html#contacts">
+                    ➤ &nbsp; Telegram
+                </a>
+
+                <a href="about.html#contacts">
+                    VK &nbsp; ВКонтакте
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+            © 2026 mini shop. Все права защищены. Учебный проект.
+        </div>
+
+    </footer>
+
+    <!-- ========================================
+         КНОПКА НАВЕРХ
+    ======================================== -->
+
+    <a
+        href="#top"
+        class="to-top"
+        aria-label="Наверх"
+    >
+        ↑
+    </a>
+
+    <!-- ========================================
+         ОКНО ОФОРМЛЕНИЯ ЗАКАЗА
+    ======================================== -->
+
+    <dialog id="order-dialog" class="modal">
+
+        <button
+            type="button"
+            class="modal__close"
+            data-close
+            aria-label="Закрыть"
+        >
+            ×
+        </button>
+
+        <h2>Оформить заявку</h2>
+
+        <p class="muted">
+            Оставьте контакты — это демонстрационная
+            форма учебного сайта.
+        </p>
+
+        <form id="order-form">
+
+            <label>
+                Товар
+
+                <input
+                    id="order-product"
+                    name="product"
+                    readonly
+                    required
+                >
+            </label>
+
+            <label>
+                Ваше имя
+
+                <input
+                    name="name"
+                    minlength="2"
+                    autocomplete="name"
+                    required
+                >
+            </label>
+
+            <label>
+                Email
+
+                <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Телефон
+
+                <input
+                    name="phone"
+                    type="tel"
+                    placeholder="+7 900 000-00-00"
+                    required
+                >
+            </label>
+
+            <label>
+                Комментарий
+
+                <textarea
+                    name="comment"
+                    rows="3"
+                ></textarea>
+            </label>
+
+            <label class="check">
+
+                <input
+                    type="checkbox"
+                    required
+                >
+
+                Согласен(на) на обработку данных
+                в рамках демонстрации
+
+            </label>
+
+            <button
+                class="btn"
+                type="submit"
+            >
+                Отправить заявку
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- ========================================
+         ОКНО ПОДРОБНОСТЕЙ ТОВАРА
+    ======================================== -->
+
+    <dialog
+        id="details-dialog"
+        class="modal product-details"
+    >
+
+        <button
+            type="button"
+            class="modal__close"
+            data-details-close
+            aria-label="Закрыть"
+        >
+            ×
+        </button>
+
+        <div class="product-details__visual">
+
+            <img
+                id="details-image"
+                alt=""
+            >
+
+            <span
+                id="details-fallback"
+                hidden
+            >
+                Фото товара
+            </span>
+
+        </div>
+
+        <span
+            class="eyebrow"
+            id="details-category"
+        ></span>
+
+        <h2 id="details-title"></h2>
+
+        <p
+            class="muted"
+            id="details-description"
+        ></p>
+
+        <div class="product-details__bottom">
+
+            <strong id="details-price"></strong>
+
+            <button
+                class="btn"
+                id="details-order"
+                type="button"
+            >
+                Заказать
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- ========================================
+         УВЕДОМЛЕНИЯ
+    ======================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+</body>
+</html>

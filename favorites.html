@@ -1,0 +1,251 @@
+
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Магазин товаров с миньонами">
+
+    <title>Избранное — mini shop</title>
+
+    <link rel="stylesheet" href="css/style.css?v=10">
+    <script defer src="js/main.js?v=10"></script>
+</head>
+
+<body id="top">
+
+    <a class="skip-link" href="#main-content">
+        Перейти к основному содержимому
+    </a>
+    <header class="header">
+        <div class="container header__inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand__mark">m.</span>
+                mini<span>shop</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                ☰ <span>Меню</span>
+            </button>
+
+            <nav
+                id="main-nav"
+                class="nav"
+                aria-label="Основная навигация"
+            >
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html" class="active">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- Страница избранного -->
+        <section class="container section page-top">
+
+            <span class="eyebrow">ВАШ ВЫБОР</span>
+
+            <h1>Избранное ♡</h1>
+
+            <p class="muted">
+                Товары, которые вы отметили сердечком,
+                сохраняются в этом браузере.
+            </p>
+
+            <!-- Сюда JavaScript добавляет избранные товары -->
+            <div
+                class="product-grid"
+                id="favorites-grid"
+            ></div>
+
+            <!-- Сообщение, если избранное пустое -->
+            <div class="empty-state" id="favorites-empty">
+
+                <h2>Здесь пока пусто</h2>
+
+                <p>
+                    Добавьте понравившиеся товары из каталога.
+                </p>
+
+                <a class="btn" href="catalog.html">
+                    Перейти в каталог
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+
+        <div class="container footer__grid">
+
+            <!-- Логотип -->
+            <div>
+
+                <a class="brand" href="index.html">
+                    <span class="brand__mark">m.</span>
+                    mini<span>shop</span>
+                </a>
+
+                <p class="footer__tagline">
+                    Маленькие миньоны — большое счастье.
+                </p>
+
+            </div>
+
+            <!-- Навигация -->
+            <nav
+                class="footer__links"
+                aria-label="Навигация в подвале"
+            >
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+            <!-- Контакты -->
+            <div class="footer__contacts">
+
+                <h3>Контакты</h3>
+
+                <a href="about.html#contacts">
+                    ✉ &nbsp; Электронная почта
+                </a>
+
+                <a href="about.html#contacts">
+                    ➤ &nbsp; Telegram
+                </a>
+
+                <a href="about.html#contacts">
+                    VK &nbsp; ВКонтакте
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+            © 2026 mini shop. Все права защищены. Учебный проект.
+        </div>
+
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <a
+        href="#top"
+        class="to-top"
+        aria-label="Наверх"
+    >
+        ↑
+    </a>
+
+    <!-- Модальное окно оформления заказа -->
+    <dialog id="order-dialog" class="modal">
+
+        <button
+            type="button"
+            class="modal__close"
+            data-close
+            aria-label="Закрыть"
+        >
+            ×
+        </button>
+
+        <h2>Оформить заявку</h2>
+
+        <p class="muted">
+            Оставьте контакты — это демонстрационная форма учебного сайта.
+        </p>
+
+        <form id="order-form">
+
+            <label>
+                Товар
+                <input
+                    id="order-product"
+                    name="product"
+                    readonly
+                    required
+                >
+            </label>
+
+            <label>
+                Ваше имя
+                <input
+                    name="name"
+                    minlength="2"
+                    autocomplete="name"
+                    required
+                >
+            </label>
+
+            <label>
+                Email
+                <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Телефон
+                <input
+                    name="phone"
+                    type="tel"
+                    placeholder="+7 900 000-00-00"
+                    required
+                >
+            </label>
+
+            <label>
+                Комментарий
+                <textarea
+                    name="comment"
+                    rows="3"
+                ></textarea>
+            </label>
+
+            <label class="check">
+                <input type="checkbox" required>
+                Согласен(на) на обработку данных в рамках демонстрации
+            </label>
+
+            <button class="btn" type="submit">
+                Отправить заявку
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- Всплывающие уведомления -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+</body>
+</html>

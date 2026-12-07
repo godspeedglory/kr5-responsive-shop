@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="О проекте mini shop — магазине товаров с миньонами"
+    >
+
+    <title>О проекте — mini shop</title>
+
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <script src="js/main.js?v=12" defer></script>
+</head>
+
+<body id="top">
+
+    <a class="skip-link" href="#main-content">
+        Перейти к основному содержимому
+    </a>
+    <header class="header">
+        <div class="container header__inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand__mark">m.</span>
+                mini<span>shop</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-controls="main-nav"
+                aria-expanded="false"
+            >
+                ☰ <span>Меню</span>
+            </button>
+
+            <nav
+                class="nav"
+                id="main-nav"
+                aria-label="Основная навигация"
+            >
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html" class="active">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ========================================
+         ОСНОВНОЕ СОДЕРЖИМОЕ
+    ======================================== -->
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- Вступление -->
+        <section class="container section page-top about-intro">
+
+            <span class="eyebrow">ЗНАКОМСТВО С MINI SHOP</span>
+
+            <h1>О проекте</h1>
+
+            <p class="about-lead">
+                mini shop — небольшой интернет-магазин,
+                посвящённый любимым миньонам.
+                Здесь можно найти яркие подарки, милые аксессуары
+                и вещи, которые поднимают настроение.
+            </p>
+
+            <!-- Главный блок с миньоном -->
+            <div class="about-highlight">
+
+                <div class="about-highlight__content">
+
+                    <span class="eyebrow">НАША ИДЕЯ</span>
+
+                    <h2>
+                        Маленькие миньоны —
+                        большое счастье.
+                    </h2>
+
+                    <p>
+                        Мы собрали товары с узнаваемыми жёлтыми
+                        героями в одном удобном каталоге.
+                        Наша цель — сделать выбор подарка простым,
+                        приятным и немного веселее.
+                    </p>
+
+                    <p>
+                        Неважно, ищете ли вы мягкую игрушку,
+                        кружку для утреннего кофе или необычный
+                        аксессуар — у нас найдётся что-нибудь
+                        интересное.
+                    </p>
+
+                    <a class="btn" href="catalog.html">
+                        Перейти в каталог →
+                    </a>
+
+                </div>
+
+                <div class="about-highlight__image">
+                    <img
+                        src="images/minions-hero.png"
+                        alt="Миньон приветствует посетителей магазина"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             ВОЗМОЖНОСТИ САЙТА
+        ======================================== -->
+
+        <section class="container section about-features">
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">ВОЗМОЖНОСТИ САЙТА</span>
+                    <h2>Что можно делать</h2>
+                </div>
+            </div>
+
+            <div class="info-grid">
+
+                <!-- Поиск товаров -->
+                <article class="panel about-feature-card">
+
+                    <span class="info-icon">⌕</span>
+
+                    <h3>Искать товары</h3>
+
+                    <p>
+                        В каталоге можно найти товары по названию,
+                        выбрать категорию и отсортировать
+                        предложения по цене.
+                    </p>
+
+                    <a href="catalog.html" class="about-feature-link">
+                        Открыть каталог →
+                    </a>
+
+                </article>
+
+                <!-- Избранное -->
+                <article class="panel about-feature-card">
+
+                    <span class="info-icon">♡</span>
+
+                    <h3>Сохранять понравившееся</h3>
+
+                    <p>
+                        Добавляйте интересные товары в избранное,
+                        чтобы не потерять их и вернуться
+                        к выбору позже.
+                    </p>
+
+                    <a href="favorites.html" class="about-feature-link">
+                        Моё избранное →
+                    </a>
+
+                </article>
+
+                <!-- Отзывы -->
+                <article class="panel about-feature-card">
+
+                    <span class="info-icon">★</span>
+
+                    <h3>Делиться впечатлениями</h3>
+
+                    <p>
+                        Читайте отзывы покупателей,
+                        оценивайте товары и оставляйте
+                        собственные комментарии.
+                    </p>
+
+                    <a href="reviews.html" class="about-feature-link">
+                        Читать отзывы →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             О РАЗРАБОТКЕ
+        ======================================== -->
+
+        <section class="container section about-development">
+
+            <div class="about-note">
+
+                <span class="eyebrow">КАК СОЗДАВАЛСЯ САЙТ</span>
+
+                <h2>Немного о разработке</h2>
+
+                <p>
+                    mini shop — учебный проект по веб-разработке.
+                    Сайт создан с использованием HTML, CSS
+                    и JavaScript без Bootstrap.
+                </p>
+
+                <p>
+                    При разработке особое внимание уделялось
+                    удобной навигации, понятному каталогу,
+                    адаптивному оформлению и интерактивным
+                    элементам.
+                </p>
+
+                <p>
+                    Избранное и добавленные отзывы сохраняются
+                    в браузере с помощью localStorage.
+                    Поэтому они остаются доступными
+                    после обновления страницы.
+                </p>
+
+                <p>
+                    Формы заказа и обратной связи работают
+                    в демонстрационном режиме.
+                    Реальные заказы и сообщения
+                    на сервер не отправляются.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             КОНТАКТЫ
+        ======================================== -->
+
+        <section
+            class="container section about-contacts-section"
+            id="contacts"
+        >
+
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">ЕСТЬ ВОПРОСЫ?</span>
+                    <h2>Контакты</h2>
+                </div>
+            </div>
+
+            <p class="muted about-contacts-description">
+                Если у вас появились вопросы или предложения,
+                воспользуйтесь формой обратной связи.
+                Контактные ссылки можно будет добавить позднее.
+            </p>
+
+            <div class="info-grid about-contacts">
+
+                <!-- Электронная почта -->
+                <article class="panel about-contact-card">
+
+                    <span class="info-icon">✉</span>
+
+                    <h3>Электронная почта</h3>
+
+                    <p>
+                        Для вопросов о магазине
+                        и предложений по проекту.
+                    </p>
+
+                    <span class="about-contact-placeholder">
+                        Адрес будет добавлен позже
+                    </span>
+
+                </article>
+
+                <!-- Telegram -->
+                <article class="panel about-contact-card">
+
+                    <span class="info-icon">➤</span>
+
+                    <h3>Telegram</h3>
+
+                    <p>
+                        Удобный способ связаться
+                        и задать интересующий вопрос.
+                    </p>
+
+                    <span class="about-contact-placeholder">
+                        Ссылка будет добавлена позже
+                    </span>
+
+                </article>
+
+                <!-- ВКонтакте -->
+                <article class="panel about-contact-card">
+
+                    <span class="info-icon">VK</span>
+
+                    <h3>ВКонтакте</h3>
+
+                    <p>
+                        Новости, идеи и общение
+                        с посетителями магазина.
+                    </p>
+
+                    <span class="about-contact-placeholder">
+                        Ссылка будет добавлена позже
+                    </span>
+
+                </article>
+
+            </div>
+
+            <!-- Переход к форме -->
+            <div class="about-contact-action">
+
+                <div>
+                    <h3>Хотите оставить сообщение?</h3>
+
+                    <p>
+                        Для этого у нас есть отдельная
+                        страница обратной связи.
+                    </p>
+                </div>
+
+                <a class="btn" href="feedback.html">
+                    Написать нам →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- ========================================
+     ОТЗЫВЫ ПОКУПАТЕЛЕЙ
+======================================== -->
+
+    <section class="section home-reviews">
+        <div class="container">
+
+            <div class="home-reviews__heading">
+
+                <div>
+                    <span class="eyebrow">ВАШИ ВПЕЧАТЛЕНИЯ</span>
+
+                    <h2>Что говорят покупатели</h2>
+
+                    <p class="muted">
+                        Немного приятных слов от тех,
+                        кто уже выбрал товары с миньонами.
+                    </p>
+                </div>
+
+                <a
+                    href="reviews.html"
+                    class="btn btn--outline"
+                >
+                    Все отзывы →
+                </a>
+
+            </div>
+
+            <!-- Сюда JavaScript добавит три отзыва -->
+            <div
+                class="home-reviews__grid"
+                id="home-reviews-list"
+            ></div>
+
+        </div>
+    </section>
+
+
+    <!-- ========================================
+         ФУТЕР — КАК В INDEX.HTML
+    ======================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer__grid">
+
+            <!-- Логотип -->
+            <div>
+
+                <a class="brand" href="index.html">
+                    <span class="brand__mark">m.</span>
+                    mini<span>shop</span>
+                </a>
+
+                <p class="footer__tagline">
+                    Маленькие миньоны — большое счастье.
+                </p>
+
+            </div>
+
+            <!-- Навигация -->
+            <nav class="footer__links" aria-label="Навигация в подвале">
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="favorites.html">Избранное</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="about.html">О проекте</a>
+                <a href="feedback.html">Обратная связь</a>
+            </nav>
+
+            <!-- Контакты -->
+            <div class="footer__contacts">
+
+                <h3>Контакты</h3>
+
+                <a href="about.html#contacts">
+                    ✉ &nbsp; Электронная почта
+                </a>
+
+                <a href="about.html#contacts">
+                    ➤ &nbsp; Telegram
+                </a>
+
+                <a href="about.html#contacts">
+                    VK &nbsp; ВКонтакте
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer__bottom">
+            © 2026 mini shop. Все права защищены. Учебный проект.
+        </div>
+
+    </footer>
+
+    <!-- Кнопка наверх -->
+    <a href="#top" class="to-top" aria-label="Наверх">↑</a>
+
+    <!-- ========================================
+         УВЕДОМЛЕНИЯ
+    ======================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+</body>
+</html>
