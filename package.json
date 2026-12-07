@@ -1,0 +1,33 @@
+{
+  "name": "kr5-responsive-shop",
+  "version": "1.0.0",
+  "description": "mini shop — учебный проект интернет-магазина товаров с миньонами, разработанный с использованием HTML, CSS и JavaScript без Bootstrap.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godspeedglory/kr5-responsive-shop.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/godspeedglory/kr5-responsive-shop/issues"
+  },
+  "homepage": "https://github.com/godspeedglory/kr5-responsive-shop#readme",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
