@@ -1,0 +1,319 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+
+import { useShop } from '../context/ShopContext.jsx';
+import { formatPrice } from '../data/products.js';
+
+export default function Cart() {
+    const {
+        cartItems,
+        cartCount,
+        cartTotal,
+        changeQuantity,
+        removeFromCart,
+        clearCart,
+        showToast
+    } = useShop();
+
+    const [checkoutOpen, setCheckoutOpen] = useState(false);
+
+    function handleCheckout(event) {
+        event.preventDefault();
+
+        if (!cartItems.length) return;
+
+        const data = new FormData(event.currentTarget);
+
+        if (data.get('name').trim().length < 2) {
+            showToast('Введите корректное имя');
+            return;
+        }
+
+        clearCart();
+        setCheckoutOpen(false);
+
+        showToast('Демонстрационный заказ успешно оформлен!');
+    }
+
+    function handleClear() {
+        clearCart();
+        setCheckoutOpen(false);
+
+        showToast('Корзина очищена');
+    }
+
+    return (
+        <section className="container section page-top">
+
+            <span className="eyebrow">
+                ВАШИ ПОКУПКИ
+            </span>
+
+            <h1>Корзина</h1>
+
+            <p className="muted">
+                Проверьте выбранные товары перед оформлением заказа.
+            </p>
+
+            {cartItems.length === 0 ? (
+                <div className="empty-state cart-empty">
+
+                    <div className="cart-empty__icon">
+                        🛒
+                    </div>
+
+                    <h2>Ваша корзина пока пуста</h2>
+
+                    <p>
+                        Миньоны уже ждут вас в каталоге!
+                    </p>
+
+                    <Link className="btn" to="/catalog">
+                        Перейти в каталог →
+                    </Link>
+
+                </div>
+            ) : (
+                <div className="cart-layout">
+
+                    <div className="cart-products">
+
+                        <div className="cart-products__heading">
+
+                            <h2>Ваши товары</h2>
+
+                            <button
+                                className="cart-clear"
+                                type="button"
+                                onClick={handleClear}
+                            >
+                                Очистить корзину
+                            </button>
+
+                        </div>
+
+                        {cartItems.map(item => (
+                            <article
+                                className="cart-item"
+                                key={item.id}
+                            >
+
+                                <img
+                                    className="cart-item__image"
+                                    src={item.image}
+                                    alt={item.name}
+                                    loading="lazy"
+                                />
+
+                                <div className="cart-item__info">
+
+                                    <span className="eyebrow">
+                                        {item.category}
+                                    </span>
+
+                                    <h3>{item.name}</h3>
+
+                                    <p className="muted">
+                                        {formatPrice(item.price)} / шт.
+                                    </p>
+
+                                    <div className="quantity-control">
+
+                                        <button
+                                            type="button"
+                                            aria-label={`Уменьшить количество: ${item.name}`}
+                                            onClick={() =>
+                                                changeQuantity(item.id, -1)
+                                            }
+                                        >
+                                            −
+                                        </button>
+
+                                        <span aria-live="polite">
+                                            {item.quantity}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            aria-label={`Увеличить количество: ${item.name}`}
+                                            onClick={() =>
+                                                changeQuantity(item.id, 1)
+                                            }
+                                        >
+                                            +
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div className="cart-item__end">
+
+                                    <strong className="cart-item__price">
+                                        {formatPrice(
+                                            item.price * item.quantity
+                                        )}
+                                    </strong>
+
+                                    <button
+                                        className="cart-remove"
+                                        type="button"
+                                        aria-label={`Удалить ${item.name}`}
+                                        onClick={() =>
+                                            removeFromCart(item.id)
+                                        }
+                                    >
+                                        Удалить
+                                    </button>
+
+                                </div>
+
+                            </article>
+                        ))}
+
+                        <Link
+                            className="btn btn--outline"
+                            to="/catalog"
+                        >
+                            ← Продолжить покупки
+                        </Link>
+
+                    </div>
+
+                    <aside className="cart-summary">
+
+                        <span className="eyebrow">
+                            ВАШ ЗАКАЗ
+                        </span>
+
+                        <h2>Итого</h2>
+
+                        <div className="cart-summary__row">
+
+                            <span>Количество товаров</span>
+
+                            <strong>{cartCount}</strong>
+
+                        </div>
+
+                        <div className="cart-summary__row">
+
+                            <span>Стоимость товаров</span>
+
+                            <strong>
+                                {formatPrice(cartTotal)}
+                            </strong>
+
+                        </div>
+
+                        <div className="cart-summary__total">
+
+                            <span>К оплате</span>
+
+                            <strong>
+                                {formatPrice(cartTotal)}
+                            </strong>
+
+                        </div>
+
+                        <button
+                            className="btn cart-checkout-btn"
+                            type="button"
+                            aria-expanded={checkoutOpen}
+                            onClick={() =>
+                                setCheckoutOpen(previous => !previous)
+                            }
+                        >
+                            {checkoutOpen
+                                ? 'Скрыть форму'
+                                : 'Оформить заказ →'}
+                        </button>
+
+                        <p className="muted cart-summary__note">
+                            Учебный магазин. Реальная оплата
+                            не производится.
+                        </p>
+
+                        {checkoutOpen && (
+                            <form
+                                className="cart-checkout-form"
+                                onSubmit={handleCheckout}
+                            >
+
+                                <h3>Контактные данные</h3>
+
+                                <label>
+                                    Ваше имя
+
+                                    <input
+                                        name="name"
+                                        autoComplete="name"
+                                        minLength={2}
+                                        required
+                                    />
+                                </label>
+
+                                <label>
+                                    Email
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        autoComplete="email"
+                                        required
+                                    />
+                                </label>
+
+                                <label>
+                                    Телефон
+
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        autoComplete="tel"
+                                        placeholder="+7 900 000-00-00"
+                                        required
+                                    />
+                                </label>
+
+                                <label>
+                                    Комментарий к заказу
+
+                                    <textarea
+                                        name="comment"
+                                        rows={3}
+                                    />
+                                </label>
+
+                                <label className="check">
+
+                                    <input
+                                        type="checkbox"
+                                        required
+                                    />
+
+                                    <span>
+                                        Согласен(на) на обработку данных
+                                        в рамках демонстрации
+                                    </span>
+
+                                </label>
+
+                                <button
+                                    className="btn"
+                                    type="submit"
+                                >
+                                    Подтвердить заказ
+                                </button>
+
+                            </form>
+                        )}
+
+                    </aside>
+
+                </div>
+            )}
+
+        </section>
+    );
+}

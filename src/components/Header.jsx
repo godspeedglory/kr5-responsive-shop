@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useShop } from '../context/ShopContext.jsx';
 
 const navigation = [
     { path: '/', title: 'Главная' },
@@ -7,18 +8,26 @@ const navigation = [
     { path: '/favorites', title: 'Избранное' },
     { path: '/reviews', title: 'Отзывы' },
     { path: '/about', title: 'О проекте' },
-    { path: '/feedback', title: 'Обратная связь' },
+    { path: '/feedback', title: 'Обратная связь' }
 ];
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
 
+    const { cartCount } = useShop();
+
     return (
         <>
-            <a className="skip-link" href="#main-content"
-                onClick={(event) => {
+            <a
+                className="skip-link"
+                href="#main-content"
+                onClick={event => {
                     event.preventDefault();
-                    const main = document.getElementById('main-content');
+
+                    const main = document.getElementById(
+                        'main-content'
+                    );
+
                     main?.focus();
                     main?.scrollIntoView();
                 }}
@@ -27,6 +36,7 @@ export default function Header() {
             </a>
 
             <header className="header">
+
                 <div className="container header__inner">
 
                     <Link
@@ -43,7 +53,9 @@ export default function Header() {
                         type="button"
                         aria-controls="main-nav"
                         aria-expanded={menuOpen}
-                        onClick={() => setMenuOpen(!menuOpen)}
+                        onClick={() =>
+                            setMenuOpen(previous => !previous)
+                        }
                     >
                         ☰ <span>Меню</span>
                     </button>
@@ -53,7 +65,8 @@ export default function Header() {
                         id="main-nav"
                         aria-label="Основная навигация"
                     >
-                        {navigation.map((item) => (
+
+                        {navigation.map(item => (
                             <NavLink
                                 key={item.path}
                                 to={item.path}
@@ -66,9 +79,44 @@ export default function Header() {
                                 {item.title}
                             </NavLink>
                         ))}
+
+                        <NavLink
+                            to="/cart"
+                            className={({ isActive }) =>
+                                `nav-cart ${isActive ? 'active' : ''}`
+                            }
+                            onClick={() => setMenuOpen(false)}
+                            aria-label={`Корзина, товаров: ${cartCount}`}
+                        >
+
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M2 3h2l3 13h12l3-10H5" />
+                                <circle cx="9" cy="21" r="1" />
+                                <circle cx="18" cy="21" r="1" />
+                            </svg>
+
+                            Корзина
+
+                            <span className="cart-count">
+                                {cartCount}
+                            </span>
+
+                        </NavLink>
+
                     </nav>
 
                 </div>
+
             </header>
         </>
     );

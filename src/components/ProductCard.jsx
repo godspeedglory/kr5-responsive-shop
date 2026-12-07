@@ -10,7 +10,7 @@ export default function ProductCard({ product }) {
         isFavorite,
         toggleFavorite,
         openDetails,
-        openOrder
+        addToCart
     } = useShop();
 
     const favorite = isFavorite(product.id);
@@ -82,9 +82,11 @@ export default function ProductCard({ product }) {
                     <button
                         className="btn btn--small"
                         type="button"
-                        onClick={() => openOrder(product)}
+                        onClick={() => addToCart(product)}
                     >
-                        Заказать
+                        {product.price === null
+                            ? 'Заказать'
+                            : 'В корзину'}
                     </button>
 
                 </div>

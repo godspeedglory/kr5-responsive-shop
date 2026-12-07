@@ -10,7 +10,7 @@ export default function Modal() {
         detailsProduct,
         orderProduct,
         closeModal,
-        openOrder,
+        addToCart,
         showToast
     } = useShop();
 
@@ -29,6 +29,14 @@ export default function Modal() {
             dialog.close();
         }
     }, [product]);
+
+    function handleAdd() {
+        addToCart(product);
+
+        if (product.price !== null) {
+            closeModal();
+        }
+    }
 
     function handleSubmit(event) {
         event.preventDefault();
@@ -91,9 +99,11 @@ export default function Modal() {
                             <button
                                 className="btn"
                                 type="button"
-                                onClick={() => openOrder(product)}
+                                onClick={handleAdd}
                             >
-                                Заказать
+                                {product.price === null
+                                    ? 'Заказать'
+                                    : 'В корзину'}
                             </button>
                         </>
                     )}
@@ -112,6 +122,7 @@ export default function Modal() {
                                 id="order-form"
                                 onSubmit={handleSubmit}
                             >
+
                                 <label>
                                     Товар
 
@@ -166,6 +177,7 @@ export default function Modal() {
                                 </label>
 
                                 <label className="check">
+
                                     <input
                                         type="checkbox"
                                         required
@@ -173,6 +185,7 @@ export default function Modal() {
 
                                     Согласен(на) на обработку данных
                                     в рамках демонстрации
+
                                 </label>
 
                                 <button

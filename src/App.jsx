@@ -13,6 +13,7 @@ import Favorites from './pages/Favorites.jsx';
 import Reviews from './pages/Reviews.jsx';
 import About from './pages/About.jsx';
 import Feedback from './pages/Feedback.jsx';
+import Cart from './pages/Cart.jsx';
 
 function NotFound() {
     return (
@@ -75,6 +76,11 @@ export default function App() {
                     />
 
                     <Route
+                        path="/cart"
+                        element={<Cart />}
+                    />
+
+                    <Route
                         path="*"
                         element={<NotFound />}
                     />
@@ -84,11 +90,8 @@ export default function App() {
             </main>
 
             <Footer />
-
             <BackToTop />
-
             <Modal />
-
             <Toast />
         </>
     );
