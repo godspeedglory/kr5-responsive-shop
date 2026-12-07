@@ -14,6 +14,7 @@ import Reviews from './pages/Reviews.jsx';
 import About from './pages/About.jsx';
 import Feedback from './pages/Feedback.jsx';
 import Cart from './pages/Cart.jsx';
+import Account from './pages/Account.jsx';
 
 function NotFound() {
     return (
@@ -78,6 +79,11 @@ export default function App() {
                     <Route
                         path="/cart"
                         element={<Cart />}
+                    />
+
+                    <Route
+                        path="/account"
+                        element={<Account />}
                     />
 
                     <Route

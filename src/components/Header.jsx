@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+
 import { useShop } from '../context/ShopContext.jsx';
+import { useAccount } from '../context/AccountContext.jsx';
 
 const navigation = [
     { path: '/', title: 'Главная' },
@@ -15,6 +17,7 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const { cartCount } = useShop();
+    const { profile } = useAccount();
 
     return (
         <>
@@ -110,6 +113,39 @@ export default function Header() {
                             <span className="cart-count">
                                 {cartCount}
                             </span>
+
+                        </NavLink>
+
+                        <NavLink
+                            to="/account"
+                            className={({ isActive }) =>
+                                `nav-account ${isActive ? 'active' : ''}`
+                            }
+                            onClick={() => setMenuOpen(false)}
+                            aria-label="Личный кабинет"
+                            title="Личный кабинет"
+                        >
+
+                            {profile ? (
+                                <span className="nav-account__avatar">
+                                    {profile.name.charAt(0).toUpperCase()}
+                                </span>
+                            ) : (
+                                <svg
+                                    width="22"
+                                    height="22"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                                </svg>
+                            )}
 
                         </NavLink>
 

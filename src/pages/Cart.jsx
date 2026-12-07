@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useShop } from '../context/ShopContext.jsx';
+import { useAccount } from '../context/AccountContext.jsx';
 import { formatPrice } from '../data/products.js';
 
 export default function Cart() {
@@ -15,6 +16,11 @@ export default function Cart() {
         showToast
     } = useShop();
 
+    const {
+        profile,
+        createOrder
+    } = useAccount();
+
     const [checkoutOpen, setCheckoutOpen] = useState(false);
 
     function handleCheckout(event) {
@@ -24,15 +30,29 @@ export default function Cart() {
 
         const data = new FormData(event.currentTarget);
 
-        if (data.get('name').trim().length < 2) {
+        const name = data.get('name').trim();
+
+        if (name.length < 2) {
             showToast('Введите корректное имя');
             return;
         }
 
+        const order = createOrder(
+            cartItems,
+            cartTotal,
+            {
+                name,
+                email: data.get('email'),
+                phone: data.get('phone')
+            }
+        );
+
         clearCart();
         setCheckoutOpen(false);
 
-        showToast('Демонстрационный заказ успешно оформлен!');
+        showToast(
+            `Заказ №${order.number} успешно оформлен!`
+        );
     }
 
     function handleClear() {
@@ -68,9 +88,20 @@ export default function Cart() {
                         Миньоны уже ждут вас в каталоге!
                     </p>
 
-                    <Link className="btn" to="/catalog">
-                        Перейти в каталог →
-                    </Link>
+                    <div className="cart-empty__actions">
+
+                        <Link className="btn" to="/catalog">
+                            Перейти в каталог →
+                        </Link>
+
+                        <Link
+                            className="btn btn--outline"
+                            to="/account"
+                        >
+                            Мои заказы
+                        </Link>
+
+                    </div>
 
                 </div>
             ) : (
@@ -242,11 +273,22 @@ export default function Cart() {
 
                                 <h3>Контактные данные</h3>
 
+                                {!profile && (
+                                    <p className="muted">
+                                        <Link to="/account">
+                                            Войдите в личный кабинет
+                                        </Link>
+                                        {' '}для автоматического
+                                        заполнения данных.
+                                    </p>
+                                )}
+
                                 <label>
                                     Ваше имя
 
                                     <input
                                         name="name"
+                                        defaultValue={profile?.name || ''}
                                         autoComplete="name"
                                         minLength={2}
                                         required
@@ -259,6 +301,8 @@ export default function Cart() {
                                     <input
                                         type="email"
                                         name="email"
+                                        defaultValue={profile?.email || ''}
+                                        readOnly={Boolean(profile)}
                                         autoComplete="email"
                                         required
                                     />
@@ -270,6 +314,7 @@ export default function Cart() {
                                     <input
                                         type="tel"
                                         name="phone"
+                                        defaultValue={profile?.phone || ''}
                                         autoComplete="tel"
                                         placeholder="+7 900 000-00-00"
                                         required
