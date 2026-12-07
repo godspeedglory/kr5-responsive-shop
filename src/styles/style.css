@@ -4007,3 +4007,29 @@ a.account-stat:hover {
         font-size: 12px;
     }
 }
+/* ========================================
+   ИСПРАВЛЕНИЕ КОНТРАСТНОСТИ LIGHTHOUSE
+======================================== */
+
+.header {
+    background: #fffdf6;
+}
+
+.header .nav a {
+    color: #24384b;
+}
+
+.header .nav a:hover,
+.header .nav a.active {
+    color: #24384b;
+    background-color: #ffe37a;
+}
+
+.header .nav .cart-count {
+    color: #ffffff;
+    background-color: #28658e;
+}
+
+.header .menu-toggle {
+    color: #24384b;
+}
